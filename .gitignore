@@ -7,3 +7,5 @@ out
 *.bak
 *.bak-*
 .DS_Store
+# Google Drive legt beim Schreiben solche Zwischendateien an
+.*.tmp
