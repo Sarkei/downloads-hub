@@ -1,0 +1,13 @@
+node_modules
+build
+dist
+data
+out
+.git
+.github
+*.bak
+*.bak-*
+.env
+README.md
+STAND.md
+CHANGELOG.md

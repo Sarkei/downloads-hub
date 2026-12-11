@@ -1,0 +1,9 @@
+node_modules
+build
+dist
+data
+out
+.env
+*.bak
+*.bak-*
+.DS_Store

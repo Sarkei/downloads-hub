@@ -1,0 +1,41 @@
+# Downloads-Seite. Betrieb läuft über /host/compose_files/downloads_hub
+# (dort liegt die echte .env); diese Datei ist die Vorlage im Repo.
+
+services:
+  downloads-hub:
+    build:
+      context: .
+      dockerfile: Dockerfile
+      args:
+        APP_VERSION: ${APP_VERSION:-1.0.0}
+        GIT_SHA: ${GIT_SHA:-local}
+    image: downloads-hub:${APP_VERSION:-1.0.0}
+    container_name: downloads-hub
+    restart: unless-stopped
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      - NODE_ENV=production
+      - PORT=3000
+      - TZ=Europe/Berlin
+      - DATA_DIR=/data
+    volumes:
+      - downloads-cache:/data
+    networks:
+      - default
+      - cloudflare-tunnel-net
+    logging:
+      driver: json-file
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+volumes:
+  downloads-cache:
+
+networks:
+  default:
+    driver: bridge
+  cloudflare-tunnel-net:
+    external: true

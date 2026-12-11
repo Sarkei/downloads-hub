@@ -1,0 +1,269 @@
+/* ==========================================================================
+   style.css — Downloads. Eigene Schicht über tokens.css und ui.css.
+
+   Nur was diese Seite zusätzlich braucht: Kopfzeile der Liste, App-Karten
+   mit Farbkante, Auswahlleiste, Sammel-Download. Keine eigenen Farbwerte,
+   alles über Tokens.
+   ========================================================================== */
+
+:root {
+  --marke-h: 285;
+  --marke-c: 0.13;
+  --inhalt-max: 820px;
+}
+
+/* --- Gerüst ------------------------------------------------------------
+   Diese Seite hat keine Seitenleiste. Das Kit schaltet ab 1024 px auf eine
+   Zeile um (Sidebar links); hier bleibt der Kopf oben, sonst rutscht die
+   Marke an den unteren Rand. */
+.app {
+  flex-direction: column;
+}
+
+.inhalt {
+  padding-bottom: var(--raum-7);
+}
+
+/* --- Seitenkopf --------------------------------------------------------- */
+.seite__kopf {
+  display: block;
+  margin-bottom: var(--raum-5);
+}
+
+.seite__kopf h1 {
+  font-size: var(--text-xl);
+  font-weight: 650;
+}
+
+@media (min-width: 720px) {
+  .seite__kopf h1 {
+    font-size: var(--text-2xl);
+  }
+}
+
+.seite__unterzeile {
+  margin-top: var(--raum-2);
+  max-width: 46ch;
+  color: var(--tinte-2);
+}
+
+/* --- Auswahlleiste unter dem Kopf --------------------------------------- */
+.leiste {
+  position: sticky;
+  top: var(--kopf-hoehe);
+  flex-wrap: wrap;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: var(--raum-3);
+  margin: 0 calc(var(--rand) * -1) var(--raum-4);
+  padding: var(--raum-2) var(--rand);
+  border-bottom: 1px solid var(--linie);
+  background: color-mix(in srgb, var(--grund) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.wahl-alle {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--raum-2);
+  min-height: var(--ziel);
+  font-size: var(--text-s);
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.leiste__zaehler {
+  margin-left: auto;
+  color: var(--tinte-3);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+
+.leiste__start {
+  min-width: 148px;
+}
+
+/* Schmal: Knopf in eine eigene Zeile, Zähler rechts neben "Alle auswählen". */
+@media (max-width: 600px) {
+  .leiste__start {
+    flex: 1 0 100%;
+  }
+}
+
+/* --- Kästchen: nativ, nur größer als der Browserstandard ---------------- */
+input[type="checkbox"] {
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  accent-color: var(--akzent);
+  cursor: pointer;
+}
+
+/* --- App-Liste ---------------------------------------------------------- */
+.apps {
+  display: grid;
+  gap: var(--raum-3);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.app-karte {
+  position: relative;
+  overflow: hidden;
+  padding: var(--raum-4);
+  padding-left: calc(var(--raum-4) + 6px);
+  box-shadow: none;
+}
+
+/* Farbkante: jede App behält ihren Farbton, gesetzt per style="--ton:…" */
+.app-karte::before {
+  content: "";
+  position: absolute;
+  inset-block: 0;
+  inset-inline-start: 0;
+  width: 6px;
+  background: oklch(62% 0.13 var(--ton));
+}
+
+.app-karte:has(.wahl:checked) {
+  border-color: color-mix(in oklab, var(--akzent) 45%, var(--linie));
+  background: color-mix(in oklab, var(--akzent) 6%, var(--flaeche));
+}
+
+@media (prefers-color-scheme: dark) {
+  .app-karte::before {
+    background: oklch(72% 0.13 var(--ton));
+  }
+}
+
+[data-theme="dark"] .app-karte::before {
+  background: oklch(72% 0.13 var(--ton));
+}
+
+[data-theme="light"] .app-karte::before {
+  background: oklch(62% 0.13 var(--ton));
+}
+
+.app-karte__kopf {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--raum-3);
+}
+
+.app-karte__symbol {
+  flex: none;
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius);
+  background: var(--flaeche-2);
+}
+
+.app-karte__text {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-karte__titel {
+  font-size: var(--text-m);
+  font-weight: 650;
+}
+
+.app-karte__zweck {
+  margin-top: 2px;
+  color: var(--tinte-2);
+  font-size: var(--text-s);
+}
+
+.app-karte__meta {
+  margin-top: var(--raum-1);
+  color: var(--tinte-3);
+  font-size: var(--text-xs);
+  font-variant-numeric: tabular-nums;
+}
+
+.app-karte__wahl {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--ziel);
+  height: var(--ziel);
+  margin: -10px -10px 0 0;
+  cursor: pointer;
+}
+
+.app-karte__knoepfe {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--raum-2);
+  margin-top: var(--raum-3);
+}
+
+.app-karte__knopf {
+  flex: 1 1 170px;
+  justify-content: space-between;
+  gap: var(--raum-2);
+  padding-inline: var(--raum-3);
+}
+
+.app-karte__knopf-meta {
+  font-size: var(--text-xs);
+  font-weight: 500;
+  opacity: 0.75;
+  font-variant-numeric: tabular-nums;
+}
+
+.app-karte__hinweis {
+  margin-top: var(--raum-2);
+  color: var(--tinte-2);
+  font-size: var(--text-s);
+}
+
+/* --- Hinweise und Fußzeile --------------------------------------------- */
+.hinweis {
+  margin-bottom: var(--raum-4);
+  padding: var(--raum-3) var(--raum-4);
+  border: 1px solid color-mix(in oklab, var(--warnung) 35%, var(--linie));
+  border-radius: var(--radius);
+  background: var(--warnung-soft);
+  font-size: var(--text-s);
+}
+
+.hinweis--leise {
+  border-color: var(--linie);
+  background: var(--flaeche-2);
+  color: var(--tinte-2);
+}
+
+.fussnote {
+  margin-top: var(--raum-5);
+  color: var(--tinte-3);
+  font-size: var(--text-xs);
+}
+
+/* --- Ab 720 px: Karten luftiger, Knöpfe rechts ------------------------- */
+@media (min-width: 720px) {
+  .app-karte {
+    padding: var(--raum-5);
+    padding-left: calc(var(--raum-5) + 6px);
+  }
+
+  .app-karte__knoepfe {
+    justify-content: flex-end;
+    margin-top: var(--raum-3);
+  }
+
+  .app-karte__knopf {
+    flex: 0 0 auto;
+    min-width: 190px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    scroll-behavior: auto;
+  }
+}

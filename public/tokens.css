@@ -1,0 +1,207 @@
+/* ==========================================================================
+   tokens.css — Gestaltungs-Tokens für Tims Apps. Eine Quelle, kein Copy-Paste.
+
+   Regel: Apps färben nie direkt. Alles läuft über diese Variablen.
+   Anpassen pro App: nur --marke-h (Farbton) und --marke-c (Sättigung).
+   Beispiel Akzente: 158 Grün · 250 Indigo · 25 Orange · 320 Pink · 200 Cyan.
+
+   Farben in OKLCH: gleiche Helligkeit über die ganze Palette, kein Ausreißer.
+   ========================================================================== */
+
+:root {
+  /* --- Marke: der einzige Wert, den eine App ändert --------------------- */
+  --marke-h: 158;
+  --marke-c: 0.12;
+
+  /* --- Neutralrampe, leicht in Markenrichtung getönt -------------------- */
+  --n-50: oklch(98.4% 0.004 var(--marke-h));
+  --n-100: oklch(96.4% 0.006 var(--marke-h));
+  --n-200: oklch(92% 0.008 var(--marke-h));
+  --n-300: oklch(86% 0.009 var(--marke-h));
+  --n-400: oklch(72% 0.01 var(--marke-h));
+  --n-500: oklch(58% 0.011 var(--marke-h));
+  --n-600: oklch(48% 0.012 var(--marke-h));
+  --n-700: oklch(38% 0.012 var(--marke-h));
+  --n-800: oklch(28% 0.012 var(--marke-h));
+  --n-900: oklch(21% 0.01 var(--marke-h));
+  --n-950: oklch(16% 0.008 var(--marke-h));
+
+  /* --- Akzent ----------------------------------------------------------- */
+  --akzent: oklch(62% var(--marke-c) var(--marke-h));
+  --akzent-hover: oklch(56% calc(var(--marke-c) + 0.01) var(--marke-h));
+  --akzent-aktiv: oklch(50% calc(var(--marke-c) + 0.02) var(--marke-h));
+  --akzent-tinte: oklch(42% calc(var(--marke-c) + 0.03) var(--marke-h));
+  --auf-akzent: oklch(99% 0 0);
+
+  /* --- Status: gleiche Bedeutung in jeder App --------------------------- */
+  --gefahr: oklch(58% 0.19 25);
+  --warnung: oklch(72% 0.15 78);
+  --ok: oklch(62% 0.15 152);
+
+  /* --- Semantische Flächen (hell) --------------------------------------- */
+  --grund: var(--n-50);
+  --flaeche: oklch(100% 0 0);
+  --flaeche-2: var(--n-100);
+  --flaeche-3: var(--n-200);
+  --tinte: var(--n-900);
+  --tinte-2: var(--n-600);
+  --tinte-3: var(--n-500);
+  --linie: var(--n-200);
+  --linie-stark: var(--n-300);
+  --fokus: var(--akzent);
+
+  --akzent-soft: color-mix(in oklab, var(--akzent) 14%, var(--flaeche));
+  --gefahr-soft: color-mix(in oklab, var(--gefahr) 14%, var(--flaeche));
+  --warnung-soft: color-mix(in oklab, var(--warnung) 18%, var(--flaeche));
+  --ok-soft: color-mix(in oklab, var(--ok) 14%, var(--flaeche));
+
+  color-scheme: light;
+
+  /* --- Schrift ---------------------------------------------------------- */
+  /* Selbst hosten (eine Variable Font, wght 400–700), nicht vom CDN laden. */
+  --schrift-sans: "Inter var", Inter, ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, sans-serif;
+  --schrift-mono: ui-monospace, "SF Mono", "JetBrains Mono", Menlo, monospace;
+
+  --text-2xs: 0.75rem;    /* 12 — nur Labels in Großbuchstaben */
+  --text-xs: 0.8125rem;   /* 13 — Meta, Badges */
+  --text-s: 0.875rem;     /* 14 — Sekundärtext */
+  --text-m: 1rem;         /* 16 — Fließtext, nie kleiner */
+  --text-l: 1.25rem;      /* 20 — Zwischentitel */
+  --text-xl: 1.5625rem;   /* 25 — Seitentitel */
+  --text-2xl: 1.9375rem;  /* 31 */
+  --text-3xl: 2.4375rem;  /* 39 — nur Hero */
+
+  --hoehe-text: 1.55;
+  --hoehe-titel: 1.15;
+  --hoehe-eng: 1.3;
+  --sperrung-label: 0.08em;
+
+  /* --- Raum: 4-px-Raster ------------------------------------------------- */
+  --raum-1: 4px;
+  --raum-2: 8px;
+  --raum-3: 12px;
+  --raum-4: 16px;
+  --raum-5: 24px;
+  --raum-6: 32px;
+  --raum-7: 48px;
+  --raum-8: 64px;
+
+  /* --- Form ------------------------------------------------------------- */
+  --radius-s: 8px;
+  --radius: 12px;
+  --radius-l: 16px;
+  --radius-xl: 24px;
+  --radius-pille: 999px;
+
+  /* --- Höhe: getönt, nicht schwarz -------------------------------------- */
+  --schatten-1: 0 1px 2px color-mix(in srgb, var(--tinte) 8%, transparent);
+  --schatten-2: 0 1px 2px color-mix(in srgb, var(--tinte) 6%, transparent),
+    0 8px 24px -16px color-mix(in srgb, var(--tinte) 45%, transparent);
+  --schatten-3: 0 2px 4px color-mix(in srgb, var(--tinte) 8%, transparent),
+    0 24px 48px -24px color-mix(in srgb, var(--tinte) 50%, transparent);
+
+  /* --- Bewegung --------------------------------------------------------- */
+  --dauer-1: 120ms;
+  --dauer-2: 180ms;
+  --dauer-3: 240ms;
+  --dauer-4: 320ms;
+  --ease-rein: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-raus: cubic-bezier(0.4, 0, 1, 1);
+  --ease-beides: cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* --- Maß -------------------------------------------------------------- */
+  --inhalt-max: 1200px;
+  --rand: 20px;
+  --kopf-hoehe: 56px;
+  --tabbar-hoehe: 56px;
+  --ziel: 44px;       /* iOS-Minimum, gilt für jede Trefferfläche */
+  --ziel-gross: 48px; /* Android */
+  --ebene-kopf: 40;
+  --ebene-sheet: 60;
+  --ebene-toast: 80;
+}
+
+/* --- Dunkel: eigener Tokensatz, kein Invert ----------------------------- */
+[data-theme="dark"] {
+  color-scheme: dark;
+
+  --grund: var(--n-950);
+  --flaeche: var(--n-900);
+  --flaeche-2: var(--n-800);
+  --flaeche-3: var(--n-700);
+  --tinte: oklch(94% 0.005 var(--marke-h));
+  --tinte-2: oklch(76% 0.008 var(--marke-h));
+  --tinte-3: oklch(66% 0.01 var(--marke-h));
+  --linie: oklch(30% 0.012 var(--marke-h));
+  --linie-stark: oklch(38% 0.012 var(--marke-h));
+
+  --akzent: oklch(70% var(--marke-c) var(--marke-h));
+  --akzent-hover: oklch(76% calc(var(--marke-c) - 0.01) var(--marke-h));
+  --akzent-aktiv: oklch(64% calc(var(--marke-c) + 0.02) var(--marke-h));
+  --akzent-tinte: oklch(84% calc(var(--marke-c) - 0.02) var(--marke-h));
+  --auf-akzent: oklch(18% 0.02 var(--marke-h));
+
+  --gefahr: oklch(70% 0.17 25);
+  --warnung: oklch(80% 0.13 78);
+  --ok: oklch(74% 0.13 152);
+
+  --akzent-soft: color-mix(in oklab, var(--akzent) 20%, var(--flaeche));
+  --gefahr-soft: color-mix(in oklab, var(--gefahr) 20%, var(--flaeche));
+  --warnung-soft: color-mix(in oklab, var(--warnung) 22%, var(--flaeche));
+  --ok-soft: color-mix(in oklab, var(--ok) 20%, var(--flaeche));
+
+  --schatten-1: 0 1px 2px color-mix(in srgb, oklch(0% 0 0) 40%, transparent);
+  --schatten-2: 0 1px 2px color-mix(in srgb, oklch(0% 0 0) 40%, transparent),
+    0 8px 24px -16px oklch(0% 0 0 / 0.7);
+  --schatten-3: 0 2px 6px oklch(0% 0 0 / 0.5),
+    0 24px 48px -24px oklch(0% 0 0 / 0.8);
+}
+
+/* Systemeinstellung gilt nur, solange die App nicht selbst entschieden hat. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    color-scheme: dark;
+
+    --grund: var(--n-950);
+    --flaeche: var(--n-900);
+    --flaeche-2: var(--n-800);
+    --flaeche-3: var(--n-700);
+    --tinte: oklch(94% 0.005 var(--marke-h));
+    --tinte-2: oklch(76% 0.008 var(--marke-h));
+    --tinte-3: oklch(66% 0.01 var(--marke-h));
+    --linie: oklch(30% 0.012 var(--marke-h));
+    --linie-stark: oklch(38% 0.012 var(--marke-h));
+
+    --akzent: oklch(70% var(--marke-c) var(--marke-h));
+    --akzent-hover: oklch(76% calc(var(--marke-c) - 0.01) var(--marke-h));
+    --akzent-aktiv: oklch(64% calc(var(--marke-c) + 0.02) var(--marke-h));
+    --akzent-tinte: oklch(84% calc(var(--marke-c) - 0.02) var(--marke-h));
+    --auf-akzent: oklch(18% 0.02 var(--marke-h));
+
+    --gefahr: oklch(70% 0.17 25);
+    --warnung: oklch(80% 0.13 78);
+    --ok: oklch(74% 0.13 152);
+
+    --akzent-soft: color-mix(in oklab, var(--akzent) 20%, var(--flaeche));
+    --gefahr-soft: color-mix(in oklab, var(--gefahr) 20%, var(--flaeche));
+    --warnung-soft: color-mix(in oklab, var(--warnung) 22%, var(--flaeche));
+    --ok-soft: color-mix(in oklab, var(--ok) 20%, var(--flaeche));
+
+    --schatten-1: 0 1px 2px color-mix(in srgb, oklch(0% 0 0) 40%, transparent);
+    --schatten-2: 0 1px 2px color-mix(in srgb, oklch(0% 0 0) 40%, transparent),
+      0 8px 24px -16px oklch(0% 0 0 / 0.7);
+    --schatten-3: 0 2px 6px oklch(0% 0 0 / 0.5),
+      0 24px 48px -24px oklch(0% 0 0 / 0.8);
+  }
+}
+
+/* --- Bewegung abschaltbar ----------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dauer-1: 0ms;
+    --dauer-2: 0ms;
+    --dauer-3: 0ms;
+    --dauer-4: 0ms;
+  }
+}

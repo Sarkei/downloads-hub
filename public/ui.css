@@ -1,0 +1,613 @@
+/* ==========================================================================
+   ui.css — Grundbausteine. Setzt tokens.css voraus.
+
+   Enthält nur, was jede App gleich braucht: Gerüst, Navigation (unten mobil,
+   Sidebar ab 1024 px), Buttons, Felder, Karten, Listen, Sheets, Lade- und
+   Leerzustände, Toasts. Alles andere gehört in die App.
+   ========================================================================== */
+
+/* --- Grundlage ----------------------------------------------------------- */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100dvh;
+  background: var(--grund);
+  color: var(--tinte);
+  font-family: var(--schrift-sans);
+  font-size: var(--text-m);
+  line-height: var(--hoehe-text);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+  overscroll-behavior-y: none;
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: var(--hoehe-titel);
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--text-xl);
+  font-weight: 650;
+}
+
+h2 {
+  font-size: var(--text-l);
+  font-weight: 600;
+}
+
+h3 {
+  font-size: var(--text-m);
+  font-weight: 600;
+}
+
+p {
+  margin: 0;
+  text-wrap: pretty;
+}
+
+a {
+  color: var(--akzent-tinte);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 2px;
+}
+
+:focus-visible {
+  outline: 2px solid var(--fokus);
+  outline-offset: 2px;
+  border-radius: var(--radius-s);
+}
+
+/* --- Gerüst -------------------------------------------------------------- */
+.app {
+  min-height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  background: var(--grund);
+}
+
+.kopf {
+  position: sticky;
+  top: 0;
+  z-index: var(--ebene-kopf);
+  display: flex;
+  align-items: center;
+  gap: var(--raum-3);
+  min-height: var(--kopf-hoehe);
+  padding: 0 var(--raum-4);
+  padding-top: env(safe-area-inset-top);
+  background: color-mix(in srgb, var(--grund) 86%, transparent);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--linie);
+}
+
+.kopf__marke {
+  display: flex;
+  align-items: center;
+  gap: var(--raum-2);
+  font-weight: 650;
+  letter-spacing: -0.01em;
+}
+
+.kopf__aktionen {
+  display: flex;
+  align-items: center;
+  gap: var(--raum-1);
+  margin-left: auto;
+}
+
+.inhalt {
+  width: 100%;
+  max-width: var(--inhalt-max);
+  margin-inline: auto;
+  padding: var(--raum-5) var(--rand);
+  padding-bottom: calc(var(--tabbar-hoehe) + env(safe-area-inset-bottom) + var(--raum-5));
+  flex: 1;
+}
+
+.seite {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raum-5);
+}
+
+.seite__kopf {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--raum-4);
+}
+
+.seite__unterzeile {
+  color: var(--tinte-2);
+  font-size: var(--text-s);
+}
+
+/* --- Navigation: unten mobil -------------------------------------------- */
+.tabbar {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--ebene-kopf);
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  align-items: center;
+  height: calc(var(--tabbar-hoehe) + env(safe-area-inset-bottom));
+  padding-bottom: env(safe-area-inset-bottom);
+  background: color-mix(in srgb, var(--grund) 92%, transparent);
+  backdrop-filter: blur(16px);
+  border-top: 1px solid var(--linie);
+}
+
+.tab {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  min-height: var(--ziel);
+  border: 0;
+  background: none;
+  color: var(--tinte-3);
+  font-size: var(--text-2xs);
+  font-weight: 550;
+  text-decoration: none;
+  cursor: pointer;
+  transition: color var(--dauer-1) var(--ease-beides);
+}
+
+.tab svg {
+  width: 22px;
+  height: 22px;
+}
+
+.tab[aria-current="page"],
+.tab.ist-aktiv {
+  color: var(--akzent-tinte);
+}
+
+.tab[aria-current="page"] svg,
+.tab.ist-aktiv svg {
+  transform: translateY(-1px);
+  stroke-width: 2.4;
+}
+
+/* --- Navigation: Sidebar ab Desktop ------------------------------------- */
+@media (min-width: 1024px) {
+  .app {
+    flex-direction: row;
+  }
+
+  .tabbar {
+    display: none;
+  }
+
+  .sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--raum-1);
+    width: 232px;
+    flex: 0 0 232px;
+    height: 100dvh;
+    padding: var(--raum-4) var(--raum-3);
+    border-right: 1px solid var(--linie);
+    background: var(--flaeche);
+  }
+
+  .inhalt {
+    padding-bottom: var(--raum-7);
+  }
+}
+
+/* --- Buttons ------------------------------------------------------------ */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--raum-2);
+  min-height: var(--ziel);
+  padding: 0 var(--raum-4);
+  border: 1px solid transparent;
+  border-radius: var(--radius);
+  font: inherit;
+  font-size: var(--text-s);
+  font-weight: 600;
+  line-height: 1;
+  cursor: pointer;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background var(--dauer-1) var(--ease-beides),
+    border-color var(--dauer-1) var(--ease-beides),
+    transform var(--dauer-1) var(--ease-beides);
+}
+
+.btn:active {
+  transform: scale(0.985);
+}
+
+.btn:disabled,
+.btn[aria-disabled="true"] {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.btn--primar {
+  background: var(--akzent);
+  color: var(--auf-akzent);
+}
+
+.btn--primar:hover:not(:disabled) {
+  background: var(--akzent-hover);
+}
+
+.btn--zweit {
+  background: var(--flaeche);
+  border-color: var(--linie-stark);
+  color: var(--tinte);
+}
+
+.btn--zweit:hover:not(:disabled) {
+  background: var(--flaeche-2);
+}
+
+.btn--leise {
+  background: transparent;
+  color: var(--tinte-2);
+}
+
+.btn--leise:hover:not(:disabled) {
+  background: var(--flaeche-2);
+  color: var(--tinte);
+}
+
+.btn--gefahr {
+  background: var(--gefahr);
+  color: var(--auf-akzent);
+}
+
+.btn--gefahr-leise {
+  background: var(--gefahr-soft);
+  color: var(--gefahr);
+}
+
+.btn--icon {
+  width: var(--ziel);
+  padding: 0;
+  background: transparent;
+  color: var(--tinte-2);
+}
+
+.btn--icon:hover:not(:disabled) {
+  background: var(--flaeche-2);
+  color: var(--tinte);
+}
+
+/* --- Felder ------------------------------------------------------------- */
+.feld {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raum-2);
+}
+
+.label {
+  font-size: var(--text-s);
+  font-weight: 550;
+  color: var(--tinte);
+}
+
+.eingabe,
+.auswahl,
+.textbereich {
+  width: 100%;
+  min-height: var(--ziel);
+  padding: var(--raum-2) var(--raum-3);
+  border: 1px solid var(--linie-stark);
+  border-radius: var(--radius);
+  background: var(--flaeche);
+  color: var(--tinte);
+  font: inherit;
+  font-size: var(--text-m);
+  transition: border-color var(--dauer-1) var(--ease-beides),
+    box-shadow var(--dauer-1) var(--ease-beides);
+}
+
+.eingabe::placeholder,
+.textbereich::placeholder {
+  color: var(--tinte-3);
+}
+
+.eingabe:focus,
+.auswahl:focus,
+.textbereich:focus {
+  outline: none;
+  border-color: var(--akzent);
+  box-shadow: 0 0 0 3px var(--akzent-soft);
+}
+
+.eingabe[aria-invalid="true"] {
+  border-color: var(--gefahr);
+  box-shadow: 0 0 0 3px var(--gefahr-soft);
+}
+
+.hilfe {
+  font-size: var(--text-xs);
+  color: var(--tinte-2);
+}
+
+.fehlertext {
+  font-size: var(--text-xs);
+  color: var(--gefahr);
+  font-weight: 550;
+}
+
+/* --- Karten ------------------------------------------------------------- */
+.karte {
+  padding: var(--raum-5);
+  border: 1px solid var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+  box-shadow: var(--schatten-1);
+}
+
+.karte--flach {
+  box-shadow: none;
+}
+
+.karte--akzent {
+  background: var(--akzent-soft);
+  border-color: color-mix(in oklab, var(--akzent) 28%, transparent);
+}
+
+/* --- Badges ------------------------------------------------------------- */
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--raum-1);
+  padding: 2px var(--raum-2);
+  border-radius: var(--radius-pille);
+  background: var(--flaeche-2);
+  color: var(--tinte-2);
+  font-size: var(--text-xs);
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
+
+.badge--akzent {
+  background: var(--akzent-soft);
+  color: var(--akzent-tinte);
+}
+
+.badge--ok {
+  background: var(--ok-soft);
+  color: var(--ok);
+}
+
+.badge--warnung {
+  background: var(--warnung-soft);
+  color: var(--warnung);
+}
+
+.badge--gefahr {
+  background: var(--gefahr-soft);
+  color: var(--gefahr);
+}
+
+/* --- Listen ------------------------------------------------------------- */
+.liste {
+  display: flex;
+  flex-direction: column;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--linie);
+  border-radius: var(--radius-l);
+  background: var(--flaeche);
+  overflow: hidden;
+}
+
+.zeile {
+  display: flex;
+  align-items: center;
+  gap: var(--raum-3);
+  min-height: 60px;
+  padding: var(--raum-3) var(--raum-4);
+  border-top: 1px solid var(--linie);
+  color: inherit;
+  text-decoration: none;
+}
+
+.zeile:first-child {
+  border-top: 0;
+}
+
+.zeile:hover {
+  background: var(--flaeche-2);
+}
+
+.zeile__haupt {
+  flex: 1;
+  min-width: 0;
+}
+
+.zeile__titel {
+  font-weight: 550;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.zeile__meta {
+  font-size: var(--text-xs);
+  color: var(--tinte-2);
+}
+
+/* --- Sheet (mobil das Standard-Overlay, nicht der Dialog) --------------- */
+.sheet {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: var(--ebene-sheet);
+  display: flex;
+  flex-direction: column;
+  gap: var(--raum-4);
+  max-height: 88dvh;
+  padding: var(--raum-3) var(--raum-4)
+    calc(var(--raum-5) + env(safe-area-inset-bottom));
+  border-radius: var(--radius-xl) var(--radius-xl) 0 0;
+  background: var(--flaeche);
+  box-shadow: var(--schatten-3);
+  animation: sheet-rein var(--dauer-3) var(--ease-rein);
+}
+
+.sheet__griff {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto;
+  border-radius: var(--radius-pille);
+  background: var(--linie-stark);
+}
+
+@keyframes sheet-rein {
+  from {
+    transform: translateY(12px);
+    opacity: 0;
+  }
+}
+
+/* --- Laden und Leer ----------------------------------------------------- */
+.skeleton {
+  border-radius: var(--radius-s);
+  background: linear-gradient(
+    90deg,
+    var(--flaeche-2) 25%,
+    var(--flaeche-3) 37%,
+    var(--flaeche-2) 63%
+  );
+  background-size: 400% 100%;
+  animation: skeleton-lauf 1.4s ease-in-out infinite;
+  color: transparent;
+}
+
+@keyframes skeleton-lauf {
+  from {
+    background-position: 100% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
+}
+
+.leer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--raum-2);
+  padding: var(--raum-7) var(--raum-5);
+  border: 1px dashed var(--linie-stark);
+  border-radius: var(--radius-l);
+  text-align: center;
+  color: var(--tinte-2);
+}
+
+.leer__titel {
+  font-weight: 600;
+  color: var(--tinte);
+}
+
+/* --- Toast -------------------------------------------------------------- */
+.toast {
+  position: fixed;
+  inset-inline: var(--raum-4);
+  bottom: calc(var(--tabbar-hoehe) + env(safe-area-inset-bottom) + var(--raum-3));
+  z-index: var(--ebene-toast);
+  display: flex;
+  align-items: center;
+  gap: var(--raum-3);
+  padding: var(--raum-3) var(--raum-4);
+  border-radius: var(--radius);
+  background: var(--n-900);
+  color: var(--n-50);
+  box-shadow: var(--schatten-3);
+  font-size: var(--text-s);
+  animation: toast-rein var(--dauer-2) var(--ease-rein);
+}
+
+@media (min-width: 1024px) {
+  .toast {
+    inset-inline: auto var(--raum-6);
+    bottom: var(--raum-6);
+    max-width: 380px;
+  }
+}
+
+@keyframes toast-rein {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+}
+
+/* --- Hilfsklassen ------------------------------------------------------- */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.stapel {
+  display: flex;
+  flex-direction: column;
+  gap: var(--raum-4);
+}
+
+.reihe {
+  display: flex;
+  align-items: center;
+  gap: var(--raum-3);
+  flex-wrap: wrap;
+}
+
+.raster {
+  display: grid;
+  gap: var(--raum-4);
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr));
+}
+
+.zahl {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Touch: alles, was man trifft, mindestens 44 px hoch. */
+@media (hover: none) {
+  .btn,
+  .tab,
+  .eingabe,
+  .auswahl,
+  .zeile {
+    min-height: var(--ziel);
+  }
+}
