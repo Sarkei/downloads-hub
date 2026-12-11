@@ -104,7 +104,7 @@ test('Version, Datum und Symbol stehen an der Karte', () => {
   const seite = html('android');
   assert.match(seite, /Version 1\.2\.3/);
   assert.match(seite, /11\.12\.2026/);
-  assert.match(seite, /\/icons\/fitness-tracker\.png/);
+  assert.match(seite, /\/icons\/fitness-tracker\.png\?v=[0-9a-z]+/);
 });
 
 test('Sammel-Download braucht die Auswahlkästchen', () => {

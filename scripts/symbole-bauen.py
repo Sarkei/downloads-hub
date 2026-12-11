@@ -9,11 +9,16 @@ Zwei Aufgaben:
 
 Ein Motiv, eine Quelle: das SVG wird hier erzeugt, die PNGs daraus gezeichnet.
 Aufruf:  python3 scripts/symbole-bauen.py
+
+`--check` vergleicht die übernommenen App-Symbole mit ihren Quellen und endet
+mit 1, wenn eines veraltet ist. Das läuft im Deploy vor dem Bau, damit ein
+Symbol nicht monatelang still auf einem alten Stand bleibt.
 """
 
 from __future__ import annotations
 
 import shutil
+import sys
 from pathlib import Path
 
 from PIL import Image, ImageDraw
@@ -112,7 +117,32 @@ def eigenes_symbol(kante: int) -> Image.Image:
     return bild.resize((kante, kante), Image.LANCZOS)
 
 
+def pruefen() -> int:
+    """Meldet jedes App-Symbol, das nicht mehr zur Quelle im Nachbarprojekt passt."""
+    abweichend = []
+    for ordner, slug in APPS.items():
+        quelle = NACHBARN / ordner / "public" / "icon-192.png"
+        ziel = ICONS / f"{slug}.png"
+        if not quelle.exists():
+            abweichend.append(f"{slug}: Quelle fehlt ({quelle})")
+        elif not ziel.exists():
+            abweichend.append(f"{slug}: Symbol fehlt ({ziel.relative_to(HIER)})")
+        elif quelle.read_bytes() != ziel.read_bytes():
+            abweichend.append(f"{slug}: veraltet ({ordner} hat ein neues Symbol)")
+
+    for zeile in abweichend:
+        print(f"[icon] {zeile}")
+    if abweichend:
+        print("[icon] python3 scripts/symbole-bauen.py laufen lassen und mit einchecken")
+        return 1
+    print(f"[icon] {len(APPS)} App-Symbole passen zu ihren Quellen")
+    return 0
+
+
 def main() -> None:
+    if "--check" in sys.argv[1:]:
+        raise SystemExit(pruefen())
+
     ICONS.mkdir(parents=True, exist_ok=True)
     (PUBLIC / "icon.svg").write_text(SVG, encoding="utf-8")
 

@@ -37,6 +37,18 @@ if docker image inspect "$IMAGE" >/dev/null 2>&1; then
   echo "[deploy] alter Stand gesichert als downloads-hub:rollback-$TAG"
 fi
 
+# Sperre gegen veraltete App-Symbole: die Bilder werden aus den Nachbarprojekten
+# übernommen, nicht hier gezeichnet. Ändert eine App ihr Symbol, merkt das sonst
+# niemand — die Seite zeigt weiter das alte. Deshalb vor dem Bau vergleichen.
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/symbole-bauen.py --check || {
+    echo "[deploy] abgebrochen: App-Symbole sind veraltet (siehe oben)" >&2
+    exit 1
+  }
+else
+  echo "[deploy] Warnung: python3 fehlt, Symbolprüfung übersprungen" >&2
+fi
+
 docker build \
   --build-arg "APP_VERSION=$VERSION" \
   --build-arg "GIT_SHA=$SHA" \

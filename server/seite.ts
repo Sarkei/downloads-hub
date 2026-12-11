@@ -5,6 +5,8 @@
  * nichts nachzuladen.
  */
 
+import { statSync } from 'node:fs';
+import path from 'node:path';
 import { releasesUrl, type KatalogEintrag } from './katalog.js';
 import { angebote, type Angebot, type Stand } from './releases.js';
 import { systemText, type System } from './geraet.js';
@@ -23,6 +25,22 @@ const UHRZEIT = new Intl.DateTimeFormat('de-DE', {
   minute: '2-digit',
   timeZone: 'Europe/Berlin',
 });
+
+const ICON_ORDNER = path.join(process.cwd(), 'public', 'icons');
+
+/**
+ * Symbol-URL mit Inhaltsstempel (`?v=<mtime><größe>`). Ohne den Stempel liefert
+ * Cloudflare das Bild eine Woche aus dem Rand-Cache — so blieb nach dem Umbau
+ * des Meal Planners dessen altes Symbol stehen, obwohl die Datei schon neu war.
+ */
+function symbolUrl(slug: string): string {
+  try {
+    const stand = statSync(path.join(ICON_ORDNER, `${slug}.png`));
+    return `/icons/${slug}.png?v=${Math.floor(stand.mtimeMs).toString(36)}${stand.size.toString(36)}`;
+  } catch {
+    return `/icons/${slug}.png`;
+  }
+}
 
 function esc(wert: string): string {
   return wert
@@ -95,7 +113,7 @@ function karte(zeile: Zeile, angebotListe: Angebot[]): string {
 
   return `<li class="karte app-karte" style="--ton:${eintrag.ton}">
       <div class="app-karte__kopf">
-        <img class="app-karte__symbol" src="/icons/${esc(eintrag.slug)}.png" alt="" width="52" height="52" loading="lazy" decoding="async">
+        <img class="app-karte__symbol" src="${esc(symbolUrl(eintrag.slug))}" alt="" width="52" height="52" loading="lazy" decoding="async">
         <div class="app-karte__text">
           <h2 class="app-karte__titel">${esc(eintrag.name)}</h2>
           <p class="app-karte__zweck">${esc(eintrag.zweck)}</p>
