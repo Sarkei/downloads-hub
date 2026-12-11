@@ -107,10 +107,21 @@ test('Version, Datum und Symbol stehen an der Karte', () => {
   assert.match(seite, /\/icons\/fitness-tracker\.png\?v=[0-9a-z]+/);
 });
 
-test('Sammel-Download braucht die Auswahlkästchen', () => {
+test('keine Mehrfachauswahl: kein Kästchen, keine Leiste, kein Sammel-Knopf', () => {
   const seite = html('windows');
-  assert.match(seite, /id="alle"/);
-  assert.match(seite, /0 von 2 gewählt/);
+  assert.doesNotMatch(seite, /type="checkbox"/);
+  assert.doesNotMatch(seite, /id="alle"/);
+  assert.doesNotMatch(seite, /id="start"/);
+  assert.doesNotMatch(seite, /class="leiste"/);
+  assert.doesNotMatch(seite, /gewählt/);
+});
+
+test('jede App hat ihren eigenen Download-Knopf', () => {
+  const seite = html('android');
+  const knoepfe = seite.match(/class="btn btn--primar app-karte__knopf"/g) ?? [];
+  assert.equal(knoepfe.length, 2);
+  assert.match(seite, /https:\/\/x\/fitness-tracker\.apk/);
+  assert.match(seite, /https:\/\/x\/score\.apk/);
 });
 
 test('nicht erreichbare Release-Daten werden nicht als Download verkauft', () => {
@@ -128,7 +139,6 @@ test('nicht erreichbare Release-Daten werden nicht als Download verkauft', () =>
     version: '1.0.0',
   });
   assert.match(seite, /Release-Daten gerade nicht erreichbar/);
-  assert.match(seite, /0 von 0 gewählt/);
   assert.doesNotMatch(seite, /APK herunterladen/);
 });
 

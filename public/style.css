@@ -2,7 +2,7 @@
    style.css — Downloads. Eigene Schicht über tokens.css und ui.css.
 
    Nur was diese Seite zusätzlich braucht: Kopfzeile der Liste, App-Karten
-   mit Farbkante, Auswahlleiste, Sammel-Download. Keine eigenen Farbwerte,
+   mit Farbkante und je App ihre Download-Knöpfe. Keine eigenen Farbwerte,
    alles über Tokens.
    ========================================================================== */
 
@@ -47,61 +47,6 @@
   color: var(--tinte-2);
 }
 
-/* --- Auswahlleiste unter dem Kopf --------------------------------------- */
-.leiste {
-  position: sticky;
-  top: var(--kopf-hoehe);
-  flex-wrap: wrap;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: var(--raum-3);
-  margin: 0 calc(var(--rand) * -1) var(--raum-4);
-  padding: var(--raum-2) var(--rand);
-  border-bottom: 1px solid var(--linie);
-  background: color-mix(in srgb, var(--grund) 88%, transparent);
-  backdrop-filter: blur(12px);
-}
-
-.wahl-alle {
-  display: inline-flex;
-  align-items: center;
-  gap: var(--raum-2);
-  min-height: var(--ziel);
-  font-size: var(--text-s);
-  font-weight: 550;
-  cursor: pointer;
-}
-
-.leiste__zaehler {
-  margin-left: auto;
-  color: var(--tinte-3);
-  font-size: var(--text-xs);
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
-}
-
-.leiste__start {
-  min-width: 148px;
-}
-
-/* Schmal: Knopf in eine eigene Zeile, Zähler rechts neben "Alle auswählen". */
-@media (max-width: 600px) {
-  .leiste__start {
-    flex: 1 0 100%;
-  }
-}
-
-/* --- Kästchen: nativ, nur größer als der Browserstandard ---------------- */
-input[type="checkbox"] {
-  flex: none;
-  width: 22px;
-  height: 22px;
-  margin: 0;
-  accent-color: var(--akzent);
-  cursor: pointer;
-}
-
 /* --- App-Liste ---------------------------------------------------------- */
 .apps {
   display: grid;
@@ -127,11 +72,6 @@ input[type="checkbox"] {
   inset-inline-start: 0;
   width: 6px;
   background: oklch(62% 0.13 var(--ton));
-}
-
-.app-karte:has(.wahl:checked) {
-  border-color: color-mix(in oklab, var(--akzent) 45%, var(--linie));
-  background: color-mix(in oklab, var(--akzent) 6%, var(--flaeche));
 }
 
 @media (prefers-color-scheme: dark) {
@@ -183,16 +123,6 @@ input[type="checkbox"] {
   color: var(--tinte-3);
   font-size: var(--text-xs);
   font-variant-numeric: tabular-nums;
-}
-
-.app-karte__wahl {
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--ziel);
-  height: var(--ziel);
-  margin: -10px -10px 0 0;
-  cursor: pointer;
 }
 
 .app-karte__knoepfe {

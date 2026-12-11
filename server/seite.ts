@@ -89,7 +89,6 @@ function verfuegbareSysteme(stand: Stand): string {
 
 function karte(zeile: Zeile, angebotListe: Angebot[]): string {
   const { eintrag, stand } = zeile;
-  const waehlbar = angebotListe.length > 0;
 
   const meta: string[] = [];
   if (stand.version) meta.push(`Version ${stand.version}`);
@@ -119,16 +118,6 @@ function karte(zeile: Zeile, angebotListe: Angebot[]): string {
           <p class="app-karte__zweck">${esc(eintrag.zweck)}</p>
           ${meta.length ? `<p class="app-karte__meta">${esc(meta.join(' · '))}</p>` : ''}
         </div>
-        ${
-          waehlbar
-            ? `<label class="app-karte__wahl">
-          <input type="checkbox" class="wahl" data-url="${esc(angebotListe[0]!.datei.url)}" data-name="${esc(
-            eintrag.name,
-          )}">
-          <span class="sr-only">${esc(eintrag.name)} zum Sammel-Download auswählen</span>
-        </label>`
-            : ''
-        }
       </div>
       ${hinweis}
       ${
@@ -155,7 +144,6 @@ export function seiteHtml(daten: SeitenDaten): string {
   const unterstuetzt = system !== 'andere';
 
   const mitAngebot = zeilen.map((zeile) => ({ zeile, angebote: angeboteFuer(zeile.stand, system) }));
-  const bedienbar = mitAngebot.filter((e) => e.angebote.length > 0).length;
   const karten = mitAngebot.map(({ zeile, angebote: liste }) => karte(zeile, liste)).join('\n      ');
 
   const stale = zeilen.some((z) => z.stand.quelle === 'zwischenspeicher');
@@ -163,12 +151,8 @@ export function seiteHtml(daten: SeitenDaten): string {
     ? `Versionen aus den GitHub-Releases, Stand ${UHRZEIT.format(new Date(standZeit))} Uhr`
     : 'Versionen konnten noch nicht von GitHub geladen werden';
 
-  const leiste = unterstuetzt
-    ? `<div class="leiste">
-      <label class="wahl-alle"><input type="checkbox" id="alle"> <span>Alle auswählen</span></label>
-      <span class="leiste__zaehler" id="zaehler" aria-live="polite">0 von ${bedienbar} gewählt</span>
-      <button class="btn btn--primar leiste__start" id="start" type="button" disabled>Herunterladen</button>
-    </div>`
+  const keinSystem = unterstuetzt
+    ? ''
     : `<div class="hinweis" role="status">
       <strong>Kein Download für dieses System.</strong> Die Apps gibt es für Windows und Android.
       <a href="?system=windows">Windows-Downloads anzeigen</a>
@@ -209,7 +193,7 @@ export function seiteHtml(daten: SeitenDaten): string {
     <h1>${esc(text.titel)}</h1>
     <p class="seite__unterzeile">${esc(text.unterzeile)}</p>
   </div>
-  ${leiste}
+  ${keinSystem}
   ${
     stale
       ? '<p class="hinweis hinweis--leise">GitHub antwortet gerade nicht. Die Knöpfe zeigen den zuletzt bekannten Stand.</p>'

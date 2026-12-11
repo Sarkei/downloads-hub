@@ -10,7 +10,8 @@ Dateien, die zu diesem System passen:
 | Windows | Installer und Portable, je App |
 | alles andere | kein Download-Knopf, nur ein Hinweis |
 
-Anhaken, „Alle auswählen", ein Knopf — oder jede App einzeln.
+Jede App steht einmal in der Liste und hat ihren eigenen Knopf. Keine
+Mehrfachauswahl, kein Sammel-Download.
 
 ## Woher die Versionen kommen
 
@@ -33,8 +34,9 @@ nicht" steht dann über der Liste.
 - `public/` — Tokens und Kit (`tokens.css`, `ui.css`), `style.css`, `app.js`, Symbole
 
 Kein Frontend-Framework, kein Bundle: die Erkennung passiert auf dem Server,
-die Seite ist damit auch ohne JavaScript vollständig benutzbar (Sammel-Download
-braucht JavaScript, die Einzelknöpfe nicht).
+die Seite ist damit auch ohne JavaScript vollständig benutzbar. `app.js`
+schaltet nur zwischen hell und dunkel um; alle Downloads sind gewöhnliche
+Verweise.
 
 ## Bauen und prüfen
 
