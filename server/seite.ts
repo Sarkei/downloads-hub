@@ -50,6 +50,19 @@ function symbolUrl(slug: string): string {
   return `/icons/${slug}.png`;
 }
 
+/**
+ * Eigene Datei der Seite mit Inhaltsstempel — gleicher Grund wie bei den
+ * App-Symbolen: sonst liefert der Rand-Cache das alte Logo wochenlang weiter.
+ */
+function dateiUrl(name: string): string {
+  try {
+    const stand = statSync(path.join(process.cwd(), 'public', name));
+    return `/${name}?v=${Math.floor(stand.mtimeMs).toString(36)}${stand.size.toString(36)}`;
+  } catch {
+    return `/${name}`;
+  }
+}
+
 function esc(wert: string): string {
   return wert
     .replace(/&/g, '&amp;')
@@ -177,8 +190,8 @@ export function seiteHtml(daten: SeitenDaten): string {
 <meta name="theme-color" content="#14121a" media="(prefers-color-scheme: dark)">
 <meta name="color-scheme" content="light dark">
 <meta name="robots" content="noindex">
-<link rel="icon" href="/icon.svg" type="image/svg+xml">
-<link rel="apple-touch-icon" href="/apfel-symbol.png">
+<link rel="icon" href="${dateiUrl('icon.svg')}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${dateiUrl('apfel-symbol.png')}">
 <link rel="stylesheet" href="/tokens.css?v=${esc(version)}">
 <link rel="stylesheet" href="/ui.css?v=${esc(version)}">
 <link rel="stylesheet" href="/style.css?v=${esc(version)}">
@@ -186,7 +199,7 @@ export function seiteHtml(daten: SeitenDaten): string {
 </head>
 <body class="app">
 <header class="kopf">
-  <span class="kopf__marke"><img src="/icon.svg" alt="" width="24" height="24">Downloads</span>
+  <span class="kopf__marke"><img src="${dateiUrl('icon.svg')}" alt="" width="24" height="24">Downloads</span>
   <div class="kopf__aktionen">
     <button class="btn btn--leise btn--icon" id="thema" type="button" aria-label="Helles oder dunkles Design umschalten" title="Design wechseln">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">

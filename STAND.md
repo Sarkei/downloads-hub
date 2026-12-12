@@ -1,5 +1,16 @@
 # Stand
 
+## 2026-12-12 — 1.1.2
+
+**Symbole auf den neuen Stand, eigenes Logo erneuert.** MitFahr, Kita, Education
+und Darts haben ein neu gezeichnetes App-Symbol bekommen (vorher flache
+Platzhalter). Die Seite zieht alle acht Symbole jetzt bei jedem Lauf selbst nach
+und schreibt die WebP-Fassung gleich mit; `--check` meldet ein veraltetes Symbol
+und der Deploy bricht dann ab.
+
+**Eigenes Symbol im Stil der Apps:** violetter Verlauf, Pfeil in Tinte,
+Lichtkante. Vorher war es ein flaches Quadrat mit weißem Pfeil.
+
 ## 2026-12-12 — 1.1.1
 
 **ScoreTab 2.1.0 nachgezogen:** neues Symbol (Strichliste in Petrol, dieselbe

@@ -30,6 +30,14 @@ if docker image inspect "$IMAGE" >/dev/null 2>&1; then
   echo "[deploy] vorheriger Stand gesichert als rollback-$TAG"
 fi
 
+# Symbole vor dem Bau vergleichen: ein App-Symbol, das im Nachbarprojekt neu
+# gezeichnet wurde, soll hier nicht monatelang alt stehen bleiben.
+if command -v python3 >/dev/null 2>&1; then
+  python3 scripts/symbole-bauen.py --check
+else
+  echo "[icon] python3 fehlt — Symbolprüfung übersprungen" >&2
+fi
+
 docker build \
   --build-arg "GIT_SHA=$SHA" \
   --build-arg "APP_VERSION=$VERSION" \
