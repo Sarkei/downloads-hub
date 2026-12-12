@@ -34,12 +34,20 @@ const ICON_ORDNER = path.join(process.cwd(), 'public', 'icons');
  * des Meal Planners dessen altes Symbol stehen, obwohl die Datei schon neu war.
  */
 function symbolUrl(slug: string): string {
-  try {
-    const stand = statSync(path.join(ICON_ORDNER, `${slug}.png`));
-    return `/icons/${slug}.png?v=${Math.floor(stand.mtimeMs).toString(36)}${stand.size.toString(36)}`;
-  } catch {
-    return `/icons/${slug}.png`;
+  /*
+   * WebP statt PNG: 104 px genügen für die 52-px-Kachel (2× für scharfe
+   * Bildschirme). Die acht Symbole wiegen so zusammen 18 KB statt 128 KB.
+   * Fehlt das WebP, greift das alte PNG.
+   */
+  for (const endung of ['webp', 'png']) {
+    try {
+      const stand = statSync(path.join(ICON_ORDNER, `${slug}.${endung}`));
+      return `/icons/${slug}.${endung}?v=${Math.floor(stand.mtimeMs).toString(36)}${stand.size.toString(36)}`;
+    } catch {
+      continue;
+    }
   }
+  return `/icons/${slug}.png`;
 }
 
 function esc(wert: string): string {
