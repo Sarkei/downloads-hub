@@ -44,7 +44,7 @@ export const KATALOG: KatalogEintrag[] = [
     slug: 'tankpreis-rechner',
     repo: 'tankpreis-rechner',
     name: 'MitFahr',
-    zweck: 'Spritkosten teilen und die günstigste Tankstelle finden',
+    zweck: 'Spritkosten teilen und offene Beträge begleichen',
     ton: 210,
   },
   {
