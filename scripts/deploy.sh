@@ -14,7 +14,7 @@ set -euo pipefail
 COMPOSE_DIR="${COMPOSE_DIR:-/volume1/docker/compose_files/downloads_hub}"
 SOURCE_DIR="${SOURCE_DIR:-/volume1/docker/compose_files/downloads_hub}"
 IMAGE="${IMAGE:-downloads-hub:latest}"
-HEALTH_URL="${HEALTH_URL:-https://downloads.nas-timgreen.com/api/health}"
+HEALTH_URL="${HEALTH_URL:-https://downloads.nas-timgreen.com/healthz}"
 
 # Im Agent-Container ist /volume1 nicht sichtbar, dort liegt es unter /host.
 [ -d "$COMPOSE_DIR" ] || COMPOSE_DIR="/host/compose_files/downloads_hub"

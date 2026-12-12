@@ -52,7 +52,7 @@ export const KATALOG: KatalogEintrag[] = [
     repo: 'score',
     name: 'ScoreTab',
     zweck: 'Punktezähler für Karten- und Gesellschaftsspiele',
-    ton: 320,
+    ton: 172,
   },
   {
     slug: 'kita-planner',

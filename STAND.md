@@ -1,5 +1,21 @@
 # Stand
 
+## 2026-12-12 — 1.1.1
+
+**ScoreTab 2.1.0 nachgezogen:** neues Symbol (Strichliste in Petrol, dieselbe
+Quelle wie Favicon und Launcher) und Tonwert der Karte an die neue Palette
+(`version: 172` statt 320). Version und APK je App kommen weiter aus den
+GitHub-Releases — nach dem Tag `v2.1.0` zeigt die Karte von selbst 2.1.0.
+
+**Deploy-Skript repariert:** die Erfolgsprüfung fragte `/api/health` ab, der
+Dienst antwortet auf `/healthz`. Jeder Deploy meldete deshalb „FEHLGESCHLAGEN",
+obwohl der Container lief.
+
+### Geprüft
+- `https://downloads.nas-timgreen.com` antwortet 200, `/healthz` 200,
+  `/api/version` meldet 1.1.1, Container healthy
+- Karte zeigt `icons/score.webp` in der neuen Zeichnung
+
 ## 2026-12-11 — 1.1.0
 
 Nur noch Einzel-Downloads: die Mehrfachauswahl (Kästchen an jeder Karte,
