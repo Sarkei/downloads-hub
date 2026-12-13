@@ -75,6 +75,13 @@ export const KATALOG: KatalogEintrag[] = [
     zweck: 'Matches, Averages und Kamera-Tracking',
     ton: 100,
   },
+  {
+    slug: 'budget-tracker',
+    repo: 'budget-tracker',
+    name: 'Budget Tracker',
+    zweck: 'Konten, Buchungen und Auswertung an einem Ort',
+    ton: 70,
+  },
 ];
 
 export const GITHUB_OWNER = 'Sarkei';
