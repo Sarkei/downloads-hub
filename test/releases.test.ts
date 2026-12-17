@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
-import { angebote, baueStand, klassifiziere } from '../server/releases.js';
+import { angebote, baueStand, bedingtErlaubt, klassifiziere } from '../server/releases.js';
 
 test('Dateinamen werden dem richtigen Weg zugeordnet', () => {
   assert.equal(klassifiziere('Fitness-4.4.8.apk'), 'apk');
@@ -79,4 +79,21 @@ test('Release ohne passende Dateien gilt als kein Release', () => {
   const stand = baueStand({ tag_name: 'v0.1.0', assets: [{ name: 'notes.txt' }] });
   assert.equal(stand.quelle, 'kein-release');
   assert.equal(stand.version, '0.1.0');
+});
+
+test('bedingte Anfrage endet, damit eine nachgereichte APK sichtbar wird', () => {
+  const jetzt = 1_000_000_000;
+  const stand = baueStand({ tag_name: 'v1.0.0', assets: [{ name: 'A-Setup-1.0.0.exe' }] });
+  const mitEtag = { etag: 'W/"abc"', stand, geholt: jetzt, voll: jetzt };
+
+  assert.equal(bedingtErlaubt(mitEtag, jetzt + 60_000), true);
+  assert.equal(bedingtErlaubt(mitEtag, jetzt + 31 * 60_000), false);
+  assert.equal(bedingtErlaubt({ ...mitEtag, etag: null }, jetzt), false);
+  assert.equal(bedingtErlaubt(undefined, jetzt), false);
+});
+
+test('alter Zwischenspeicher ohne Vollabruf holt beim naechsten Mal vollstaendig', () => {
+  const jetzt = 1_000_000_000;
+  const stand = baueStand({ tag_name: 'v1.0.0', assets: [] });
+  assert.equal(bedingtErlaubt({ etag: 'W/"abc"', stand, geholt: jetzt, voll: 0 }, jetzt), false);
 });

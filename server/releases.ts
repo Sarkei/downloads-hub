@@ -8,7 +8,10 @@
  * ohne dass jemand Dateinamen pflegen muss.
  *
  * Zwischenspeicher: 10 Minuten frisch, danach eine bedingte Anfrage (ETag).
- * Ein 304 kostet kein Rate-Limit. Ist GitHub nicht erreichbar oder drosselt es,
+ * Ein 304 kostet kein Rate-Limit, darf den Stand aber nicht einfrieren: die CI
+ * haengt die APK erst Minuten nach dem Anlegen des Releases an, und dabei
+ * aendert sich der ETag des Releases nicht immer. Deshalb wird spaetestens nach
+ * VOLL_ABSTAND ohne ETag neu geholt. Ist GitHub nicht erreichbar oder drosselt es,
  * wird der letzte Stand ausgeliefert (auf Platte in DATA_DIR/cache.json) statt
  * einer leeren Seite.
  */
@@ -46,6 +49,8 @@ export type Stand = {
 export type Angebot = { art: Art; titel: string; datei: Datei };
 
 const TTL = Number(process.env.CACHE_TTL_MS ?? 10 * 60 * 1000);
+/** Abstand, nach dem auch mit ETag wieder vollstaendig geholt wird. */
+const VOLL_ABSTAND = Number(process.env.VOLL_ABRUF_MS ?? 30 * 60 * 1000);
 const DATEN_VERZEICHNIS = process.env.DATA_DIR ?? 'data';
 const CACHE_DATEI = path.join(DATEN_VERZEICHNIS, 'cache.json');
 const VERSION = process.env.APP_VERSION ?? '0.0.0-dev';
@@ -57,7 +62,8 @@ type RohesRelease = {
   assets?: RohesAsset[];
 };
 
-type Gespeichert = { etag: string | null; stand: Stand; geholt: number };
+/** `geholt`: letzte Antwort ueberhaupt, `voll`: letzter Abruf mit 200 (traegt den ETag). */
+type Gespeichert = { etag: string | null; stand: Stand; geholt: number; voll: number };
 
 const speicher = new Map<string, Gespeichert>();
 let geladen = false;
@@ -126,7 +132,13 @@ async function lade(): Promise<void> {
   try {
     const roh = JSON.parse(await fs.readFile(CACHE_DATEI, 'utf8')) as Record<string, Gespeichert>;
     for (const [slug, eintrag] of Object.entries(roh)) {
-      if (eintrag?.stand) speicher.set(slug, eintrag);
+      if (!eintrag?.stand) continue;
+      speicher.set(slug, {
+        etag: eintrag.etag ?? null,
+        stand: eintrag.stand,
+        geholt: eintrag.geholt ?? 0,
+        voll: eintrag.voll ?? 0,
+      });
     }
   } catch {
     // Erster Start ohne Zwischenspeicher ist kein Fehler.
@@ -149,6 +161,20 @@ function planeSchreiben(): void {
   schreibUhr.unref?.();
 }
 
+/**
+ * Darf bedingt gefragt werden? Nur solange der letzte vollstaendige Abruf nicht
+ * zu lange her ist — sonst bliebe eine nachgereichte Datei (die APK kommt erst
+ * Minuten nach dem Release) unsichtbar.
+ */
+export function bedingtErlaubt(
+  vorhanden: Gespeichert | undefined,
+  jetzt: number,
+  abstand = VOLL_ABSTAND,
+): boolean {
+  if (!vorhanden?.etag) return false;
+  return jetzt - vorhanden.voll < abstand;
+}
+
 /** Holt den Stand eines Repos, mit Zwischenspeicher und Rueckfall. */
 export async function holeStand(eintrag: KatalogEintrag): Promise<Stand> {
   await lade();
@@ -162,7 +188,7 @@ export async function holeStand(eintrag: KatalogEintrag): Promise<Stand> {
     'user-agent': `downloads-hub/${VERSION}`,
     'x-github-api-version': '2022-11-28',
   };
-  if (vorhanden?.etag) kopf['if-none-match'] = vorhanden.etag;
+  if (vorhanden?.etag && bedingtErlaubt(vorhanden, jetzt)) kopf['if-none-match'] = vorhanden.etag;
 
   try {
     const antwort = await fetch(url, { headers: kopf, signal: AbortSignal.timeout(8_000) });
@@ -179,14 +205,19 @@ export async function holeStand(eintrag: KatalogEintrag): Promise<Stand> {
         quelle: 'kein-release',
         geholt: jetzt,
       };
-      speicher.set(eintrag.slug, { etag: null, stand: leer, geholt: jetzt });
+      speicher.set(eintrag.slug, { etag: null, stand: leer, geholt: jetzt, voll: jetzt });
       planeSchreiben();
       return leer;
     }
     if (!antwort.ok) throw new Error(`GitHub antwortete ${antwort.status}`);
     const roh = (await antwort.json()) as RohesRelease;
     const stand = baueStand(roh, jetzt);
-    speicher.set(eintrag.slug, { etag: antwort.headers.get('etag'), stand, geholt: jetzt });
+    speicher.set(eintrag.slug, {
+      etag: antwort.headers.get('etag'),
+      stand,
+      geholt: jetzt,
+      voll: jetzt,
+    });
     planeSchreiben();
     return stand;
   } catch (fehler) {

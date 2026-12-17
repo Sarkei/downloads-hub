@@ -1,5 +1,19 @@
 # Stand
 
+## 2026-12-17 — 1.1.3
+
+**Nachgereichte Release-Dateien erscheinen jetzt.** Der Abruf bei GitHub war
+bedingt (ETag); ein `304` gab den alten Stand unbegrenzt weiter. Haengt die CI
+eine Datei erst Minuten nach dem Anlegen des Releases an — bei Education 3.4.4
+die APK — blieb sie deshalb unsichtbar, obwohl sie am Release lag. Jetzt wird
+spaetestens alle 30 Minuten ohne ETag vollstaendig geholt (`VOLL_ABRUF_MS`), und
+ein Zwischenspeicher ohne Vollabruf-Zeitstempel (alles vor 1.1.3) holt beim
+ersten Lauf sofort neu.
+
+### Geprueft
+- `npm run check` (tsc, 23 Tests, Build) gruen; zwei neue Tests fuer die Grenze.
+- Live: `/api/apps` meldet Education 3.4.4 mit APK, Setup und Portable.
+
 ## 2026-12-12 — 1.1.2
 
 **Symbole auf den neuen Stand, eigenes Logo erneuert.** MitFahr, Kita, Education
