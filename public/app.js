@@ -25,6 +25,7 @@
   var gemerkt = gespeichertesDesign();
   if (gemerkt === 'hell') wurzel.setAttribute('data-theme', 'light');
   if (gemerkt === 'dunkel') wurzel.setAttribute('data-theme', 'dark');
+  if (!wurzel.getAttribute('data-theme')) wurzel.setAttribute('data-theme', 'light');
 
   var thema = document.getElementById('thema');
   if (!thema) return;
