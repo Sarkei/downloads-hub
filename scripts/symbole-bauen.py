@@ -32,15 +32,15 @@ NACHBARN = HIER.parent
 
 # Projektordner -> Slug im Katalog
 APPS = {
-    "fitness_tracker": "fitness-tracker",
+    "fitness-tracker": "fitness-tracker",
     "icehockey": "icehockey",
-    "meal_planner": "meal-planner",
-    "tankpreis_rechner": "tankpreis-rechner",
+    "meal-planner": "meal-planner",
+    "tankpreis-rechner": "tankpreis-rechner",
     "score": "score",
-    "kita_planner": "kita-planner",
-    "education_planner": "education-planner",
+    "kita-planner": "kita-planner",
+    "education-planner": "education-planner",
     "darts-tracker": "darts-tracker",
-    "budget_tracker": "budget-tracker",
+    "budget-tracker": "budget-tracker",
 }
 
 # --- Marke der Seite: Violett, damit sie keine App-Farbe doppelt -------------

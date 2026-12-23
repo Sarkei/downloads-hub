@@ -6,6 +6,11 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 
 ## [Unreleased]
 
+## [1.2.1] — 23.12.2026
+
+### Behoben
+- **Fitness-Tracker-Symbol stand noch auf dem alten orangenen Solar-Icon.** Das Listungssymbol wird aus dem App-Projekt uebernommen; der automatische Symbol-Abgleich lief aber ins Leere, weil die Projektordner zwischenzeitlich auf Bindestrich-Namen umgestellt wurden und das Skript noch die alten Unterstrich-Ordner suchte. Ordnernamen im Skript korrigiert, Symbol und WebP-Fassung vom neuen VRTX-Icon (flaechiges Akzentgruen mit weisser Hantel) uebernommen; alle uebrigen acht Symbole blieben byteidentisch.
+
 ## [1.2.0] — 21.12.2026
 
 ### Geändert

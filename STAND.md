@@ -1,5 +1,13 @@
 # Stand
 
+## 2026-12-23 — 1.2.1
+
+**Fitness-Symbol im VRTX-Look.** Die Seite zeigte fuer den Fitness-Tracker noch das alte orange Solar-Symbol, obwohl App und Release bereits das neue gruene Icon tragen. Ursache: Der Symbol-Abgleich suchte Unterstrich-Ordner, die Projektordner heissen inzwischen mit Bindestrichen; der Sync lief dadurch seit der Umbenennung ins Leere. Ordnernamen im Skript korrigiert, alle neun App-Symbole frisch uebernommen (nur Fitness hat sich inhaltlich geaendert, alle anderen byteidentisch).
+
+### Geprueft
+- Pixelprobe: Flaeche exakt #1E7A4D, weisse Hantel, runde transparente Ecken.
+- `npm run check` (tsc, Tests, Build) gruen.
+
 ## 2026-12-17 — 1.1.3
 
 **Nachgereichte Release-Dateien erscheinen jetzt.** Der Abruf bei GitHub war
