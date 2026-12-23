@@ -6,6 +6,14 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 
 ## [Unreleased]
 
+## [1.2.2] — 23.12.2026
+
+### Sicherheit
+- **Alle Befunde der Abhängigkeitsprüfung behoben.** Express von 4.21.2 auf 4.22.3 angehoben; damit rücken die gepatchten Transitiv-Pakete in die Anwendung: body-parser 1.20.3 auf 1.20.9 (behebt CVE-2026-111181, hoch, und CVE-2026-12590, niedrig), path-to-regexp 0.1.12 auf 0.1.13 (behebt CVE-2026-4867, hoch), qs 6.13.0 auf 6.16.3 (behebt fünf Abfrage-Schwachstellen, vier davon mittel). Entwicklungswerkzeuge esbuild 0.24.0 auf 0.28.2 und tsx 4.19.2 auf 4.23.16; damit verschwindet die verschachtelte esbuild-0.23.1-Entwicklerabhängigkeit (GHSA-67mh-4wv8-2f99).
+
+### Bereinigt
+- **Versehentlich committete Wegwerf-Dateien aus dem Repository entfernt:** das Push-Hilfsskript `.git-commit.sh` und das Prüfprotokoll `hub-check.log`; `.gitignore` schließt Protokolle und Wegwerf-Skripte künftig aus.
+
 ## [1.2.1] — 23.12.2026
 
 ### Behoben

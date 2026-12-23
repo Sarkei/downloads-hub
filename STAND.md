@@ -1,5 +1,13 @@
 # Stand
 
+## 2026-12-23 — 1.2.2
+
+**Sicherheits-Update der Abhängigkeiten.** Der Scannerlauf vom 23.12. (Trivy, OSV) meldete im Hub zwei hohe Befunde (body-parser CVE-2026-111181, path-to-regexp CVE-2026-4867), vier mittlere und zwei niedrige in Transitiv-Paketen von Express sowie eine veraltete esbuild-Entwicklerabhängigkeit. Behoben durch Express 4.21.2 auf 4.22.3 (bringt body-parser 1.20.9, path-to-regexp 0.1.13 und qs 6.16.3 deklarativ mit), esbuild 0.24.0 auf 0.28.2 und tsx 4.19.2 auf 4.23.16; Anwendungscode unverändert. Außerdem `.git-commit.sh` und `hub-check.log` aus dem Repository entfernt und die `.gitignore` ergänzt.
+
+### Geprüft
+- `npm run check` (tsc, 23 Tests, Build) grün.
+- Scanner-Nachlauf: Trivy, Gitleaks, Semgrep und OSV sämtlich ohne Befund.
+
 ## 2026-12-23 — 1.2.1
 
 **Fitness-Symbol im VRTX-Look.** Die Seite zeigte fuer den Fitness-Tracker noch das alte orange Solar-Symbol, obwohl App und Release bereits das neue gruene Icon tragen. Ursache: Der Symbol-Abgleich suchte Unterstrich-Ordner, die Projektordner heissen inzwischen mit Bindestrichen; der Sync lief dadurch seit der Umbenennung ins Leere. Ordnernamen im Skript korrigiert, alle neun App-Symbole frisch uebernommen (nur Fitness hat sich inhaltlich geaendert, alle anderen byteidentisch).
