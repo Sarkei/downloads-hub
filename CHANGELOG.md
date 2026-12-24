@@ -6,6 +6,11 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 
 ## [Unreleased]
 
+## [1.2.3] — 23.12.2026
+
+### Hinzugefügt
+- **VRTX Tracker gelistet.** Neue App im Katalog: Fitness, Garmin-Daten, Ernährung, Schlaf und GPS-Cardio in einer App mit Trainingsplänen und Ernährungstagebuch. Repository Sarkei/vrtx-tracker, Releases ab v1.0.0; Listungssymbol aus dem App-Projekt übernommen (PNG und WebP), Akzentgrün im Katalog-Ton 157.
+
 ## [1.2.2] — 23.12.2026
 
 ### Sicherheit

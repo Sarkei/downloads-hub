@@ -41,6 +41,7 @@ APPS = {
     "education-planner": "education-planner",
     "darts-tracker": "darts-tracker",
     "budget-tracker": "budget-tracker",
+    "vrtx-tracker": "vrtx-tracker",
 }
 
 # --- Marke der Seite: Violett, damit sie keine App-Farbe doppelt -------------

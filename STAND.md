@@ -1,5 +1,13 @@
 # Stand
 
+## 2026-12-23 — 1.2.3
+
+**VRTX Tracker gelistet.** Zehnte App im Katalog. Eintrag in `server/katalog.ts` (Ton 157, Akzentgrün der VRTX-Marke), Aufnahme in den Symbol-Sync von `scripts/symbole-bauen.py` und Listungssymbol aus dem App-Projekt übernommen (public/icon-192.png, PNG und WebP).
+
+### Geprüft
+- npm run check (tsc, Tests, Build) grün.
+- Symbol-Abgleich `symbole-bauen.py --check`: alle zehn Symbole passen zu ihren Quellen.
+
 ## 2026-12-23 — 1.2.2
 
 **Sicherheits-Update der Abhängigkeiten.** Der Scannerlauf vom 23.12. (Trivy, OSV) meldete im Hub zwei hohe Befunde (body-parser CVE-2026-111181, path-to-regexp CVE-2026-4867), vier mittlere und zwei niedrige in Transitiv-Paketen von Express sowie eine veraltete esbuild-Entwicklerabhängigkeit. Behoben durch Express 4.21.2 auf 4.22.3 (bringt body-parser 1.20.9, path-to-regexp 0.1.13 und qs 6.16.3 deklarativ mit), esbuild 0.24.0 auf 0.28.2 und tsx 4.19.2 auf 4.23.16; Anwendungscode unverändert. Außerdem `.git-commit.sh` und `hub-check.log` aus dem Repository entfernt und die `.gitignore` ergänzt.

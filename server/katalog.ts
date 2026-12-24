@@ -82,6 +82,13 @@ export const KATALOG: KatalogEintrag[] = [
     zweck: 'Konten, Buchungen und Auswertung an einem Ort',
     ton: 70,
   },
+  {
+    slug: 'vrtx-tracker',
+    repo: 'vrtx-tracker',
+    name: 'VRTX Tracker',
+    zweck: 'Fitness, Garmin-Daten, Ernaehrung, Schlaf und GPS-Cardio',
+    ton: 157,
+  },
 ];
 
 export const GITHUB_OWNER = 'Sarkei';
