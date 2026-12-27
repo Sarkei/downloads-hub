@@ -6,6 +6,18 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 
 ## [Unreleased]
 
+## [1.2.6], 27.12.2026
+
+### Behoben
+- Portable Windows-ZIP-Dateien werden neben Setup-EXE und APK klassifiziert und
+  auf der Downloads-Seite angeboten. Andere ZIP-Dateien bleiben ausgeschlossen.
+
+### Verifikation
+- TypeScript-Check, Build und 28 von 28 Tests erfolgreich.
+- Actionlint, Shell-Syntax und `git diff --check` ohne Befund.
+- Live-Prüfung von VRTX 1.2.0 mit APK, Setup und portablem ZIP sowie unverändertem
+  Listungssymbol und strikter CSP.
+
 ## [1.2.5], 27.12.2026
 
 ### Behoben

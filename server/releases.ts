@@ -73,6 +73,7 @@ let schreibUhr: ReturnType<typeof setTimeout> | null = null;
 export function klassifiziere(name: string): Art | null {
   const klein = name.toLowerCase();
   if (klein.endsWith('.apk')) return 'apk';
+  if (klein.endsWith('.zip') && klein.includes('portable')) return 'portable';
   if (!klein.endsWith('.exe')) return null;
   if (klein.includes('portable')) return 'portable';
   if (klein.includes('setup') || klein.includes('installer') || klein.includes('install')) {

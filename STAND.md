@@ -1,5 +1,24 @@
 # Stand
 
+## 2026-12-27, Version 1.2.6
+
+Portable Windows-ZIP-Dateien werden erkannt. Die Klassifizierung verlangt die
+Endung `.zip` und den Bestandteil `portable` im Dateinamen; beliebige andere ZIP-
+Dateien werden weiterhin nicht als Download angeboten. VRTX 1.2.0 erscheint damit
+für Windows mit Setup-EXE und portablem ZIP.
+
+### Lokal geprüft
+- „npm run check“ nach frischem „npm ci“: TypeScript, Build und 28 von 28 Tests.
+- Neuer Regressionstest für VRTX-ZIP, Groß-/Kleinschreibung, unbekannte ZIP-Dateien,
+  Release-Aufnahme und Windows-Angebot.
+- Actionlint, „bash -n“ und „git diff --check“ ohne Befund.
+
+### Live geprüft
+- Produktion meldet Version 1.2.6 und den finalen Short-SHA.
+- VRTX 1.2.0 mit APK, Setup und portablem ZIP; Listungssymbol und strikte CSP
+  bleiben unverändert.
+
+
 ## 2026-12-27, Version 1.2.5
 
 CSP-konforme Designinitialisierung. Die gespeicherte Designwahl wird weiterhin vor dem

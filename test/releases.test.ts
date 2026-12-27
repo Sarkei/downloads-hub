@@ -7,6 +7,8 @@ test('Dateinamen werden dem richtigen Weg zugeordnet', () => {
   assert.equal(klassifiziere('apk-score.apk'), 'apk');
   assert.equal(klassifiziere('Fitness-Setup-4.4.8.exe'), 'setup');
   assert.equal(klassifiziere('Fitness-Portable-4.4.8.exe'), 'portable');
+  assert.equal(klassifiziere('VRTX-Tracker-1.2.0-portable.zip'), 'portable');
+  assert.equal(klassifiziere('VRTX-Tracker-1.2.0_PORTABLE.ZIP'), 'portable');
   assert.equal(klassifiziere('ScoreTab-Setup-1.0.2.EXE'), 'setup');
   assert.equal(klassifiziere('Tool.exe'), 'exe');
   assert.equal(klassifiziere('latest.yml'), null);
@@ -58,6 +60,24 @@ test('Android bekommt genau eine APK, Windows Installer und Portable', () => {
     ['Installer', 'Portable'],
   );
 
+  assert.deepEqual(angebote(stand.dateien, 'andere'), []);
+});
+
+test('portable ZIP wird neben Setup für Windows angeboten', () => {
+  const stand = baueStand({
+    tag_name: 'v1.2.0',
+    assets: [
+      { name: 'VRTX-Tracker-1.2.0.apk', browser_download_url: 'https://x/vrtx.apk', size: 85_000_000 },
+      { name: 'VRTX-Tracker-Setup-1.2.0.exe', browser_download_url: 'https://x/vrtx-setup.exe', size: 12_000_000 },
+      { name: 'VRTX-Tracker-1.2.0-portable.zip', browser_download_url: 'https://x/vrtx-portable.zip', size: 40_000_000 },
+      { name: 'source.zip', browser_download_url: 'https://x/source.zip', size: 100 },
+    ],
+  });
+
+  assert.equal(stand.dateien.length, 3);
+  const windows = angebote(stand.dateien, 'windows');
+  assert.deepEqual(windows.map((a) => a.titel), ['Installer', 'Portable']);
+  assert.equal(windows[1]!.datei.url, 'https://x/vrtx-portable.zip');
   assert.deepEqual(angebote(stand.dateien, 'andere'), []);
 });
 
