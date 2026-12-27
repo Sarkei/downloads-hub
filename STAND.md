@@ -1,5 +1,26 @@
 # Stand
 
+## 2026-12-27, Version 1.2.5
+
+CSP-konforme Designinitialisierung. Die gespeicherte Designwahl wird weiterhin vor dem
+ersten Rendern gesetzt, jetzt aus der eigenen synchron geladenen Datei
+`public/theme-init.js` statt aus einem Inline-Skript. Die Datei steht versionsbezogen vor
+den Stylesheets. Die strikte CSP mit `script-src 'self'` bleibt unverändert; es wurden
+weder `unsafe-inline` noch Nonce oder Hash ergänzt.
+
+### Lokal geprüft
+- „npm run check“ nach frischem „npm ci“: TypeScript, Build und 27 von 27 Tests erfolgreich.
+- Actionlint, „bash -n“ und „git diff --check“ ohne Befund.
+- Gitleaks ohne Befund für 55 Working-Tree-Dateien und 18 Commits der Git-Historie.
+- „symbole-bauen.py --check“ für alle zehn Apps erfolgreich; zusätzlich PNG-Identität und
+  WebP-Pixelgleichheit zur frischen Projektkodierung für jedes Symbol bestätigt.
+- Fehlendes Python und fehlendes Pillow wurden in isolierten Negativtests jeweils mit
+  Exit-Code ungleich null und der vorgesehenen Meldung abgefangen.
+
+### Weiterer separater Punkt
+- Die Klassifizierung des portablen VRTX-ZIP ist nicht Bestandteil dieser Version.
+
+
 ## 2026-12-27, Version 1.2.4
 
 VRTX-Listungssymbol und verbindliche Deploy-Prüfung. Das Katalog-Symbol verwendet

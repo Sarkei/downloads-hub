@@ -31,12 +31,13 @@ nicht" steht dann über der Liste.
 - `server/geraet.ts` — Erkennung Windows/Android/andere, `?system=` überschreibt
 - `server/releases.ts` — GitHub-Abruf, Einordnung der Dateien, Zwischenspeicher
 - `server/seite.ts` — HTML der Seite
-- `public/` — Tokens und Kit (`tokens.css`, `ui.css`), `style.css`, `app.js`, Symbole
+- `public/` — Tokens und Kit (`tokens.css`, `ui.css`), `style.css`, `theme-init.js`, `app.js`, Symbole
 
 Kein Frontend-Framework, kein Bundle: die Erkennung passiert auf dem Server,
 die Seite ist damit auch ohne JavaScript vollständig benutzbar. `app.js`
 schaltet nur zwischen hell und dunkel um; alle Downloads sind gewöhnliche
-Verweise.
+Verweise. `theme-init.js` setzt die gespeicherte Wahl bereits vor dem ersten Rendern
+und ist mit der strikten CSP vereinbar.
 
 ## Bauen und prüfen
 

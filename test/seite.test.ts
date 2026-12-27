@@ -168,3 +168,11 @@ test('Größen und Datum in deutschem Format', () => {
   assert.equal(datumInText(null), '');
   assert.equal(datumInText('kein-datum'), '');
 });
+
+test('Designinitialisierung ist CSP-konform und lädt vor den Styles', () => {
+  const seite = html('windows');
+  assert.doesNotMatch(seite, /<script(?![^>]*\bsrc=)[^>]*>/);
+  assert.match(seite, /<script src="\/theme-init\.js\?v=1\.0\.0"><\/script>/);
+  assert.ok(seite.indexOf('/theme-init.js') < seite.indexOf('/tokens.css'));
+  assert.match(seite, /<script src="\/app\.js\?v=1\.0\.0" defer><\/script>/);
+});

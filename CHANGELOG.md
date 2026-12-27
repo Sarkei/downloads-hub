@@ -6,6 +6,23 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 
 ## [Unreleased]
 
+## [1.2.5], 27.12.2026
+
+### Behoben
+- Die strikte Content-Security-Policy blockierte die bisherige Inline-Designinitialisierung.
+  Diese liegt jetzt in `public/theme-init.js` und wird synchron sowie versionsbezogen vor
+  den Stylesheets geladen. Gespeicherte helle und dunkle Wahl sowie blockierter
+  `localStorage`-Zugriff bleiben behandelt; `script-src 'self'` bleibt unverändert.
+
+### Verifikation
+- TypeScript-Check, Build und 27 von 27 Tests erfolgreich.
+- Actionlint, `bash -n` und `git diff --check` ohne Befund.
+- Gitleaks ohne Befund für 55 Working-Tree-Dateien und 18 Commits der Git-Historie.
+- Alle zehn App-Symbole bestehen den Abgleich: PNG byteidentisch zur App-Quelle und WebP
+  pixelgleich zur frischen Kodierung nach Projektvorgabe.
+- Die Negativtests für fehlendes Python und fehlendes Pillow brechen wie vorgesehen mit
+  Exit-Code ungleich null und der vorgesehenen Meldung ab.
+
 ## [1.2.4], 27.12.2026
 
 ### Geändert

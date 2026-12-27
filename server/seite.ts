@@ -184,7 +184,7 @@ export function seiteHtml(daten: SeitenDaten): string {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<script>(function(){try{var d=localStorage.getItem("design");document.documentElement.setAttribute("data-theme",d==="dunkel"?"dark":"light");}catch(e){document.documentElement.setAttribute("data-theme","light");}})();</script>
+<script src="/theme-init.js?v=${esc(version)}"></script>
 <title>${esc(text.titel)} · Downloads</title>
 <meta name="description" content="Alle Apps als APK oder Windows-Download, immer die aktuelle Version aus den GitHub-Releases.">
 <meta name="theme-color" content="#fbfaff" media="(prefers-color-scheme: light)">
