@@ -3,8 +3,8 @@
 ## 2026-12-27, Version 1.2.4
 
 VRTX-Listungssymbol und verbindliche Deploy-Prüfung. Das Katalog-Symbol verwendet
-die neue kompakte VRTX-Hantel aus „vrtx-tracker/public/icon-192.png“. PNG und WebP
-wurden synchronisiert. Das Deploy-Skript behandelt fehlende Werkzeuge jetzt als
+die finale kompakte VRTX-Hantel aus „vrtx-tracker/public/icon-192.png“ mit
+sichtbarer Höhenstaffelung der Scheiben. PNG und WebP wurden synchronisiert. Das Deploy-Skript behandelt fehlende Werkzeuge jetzt als
 harten Abbruch, verwendet für HTTP-Abfragen standardmäßig „Mozilla/5.0“ und prüft
 nach dem Deploy Version und Git-SHA gegen den ausgerollten Stand.
 

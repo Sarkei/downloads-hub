@@ -9,9 +9,10 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 ## [1.2.4], 27.12.2026
 
 ### Geändert
-- Das VRTX-Tracker-Listungssymbol wurde aus der neuen App-Quelle übernommen.
-  Die kompakte Hantel bleibt auch in der kleinen Katalogdarstellung zusammenhängend
-  und lesbar. PNG und WebP wurden gemeinsam aktualisiert.
+- Das VRTX-Tracker-Listungssymbol wurde aus der finalen App-Quelle für 1.1.2
+  übernommen. Die kräftige, fünfteilige Hantel besitzt niedrigere äußere und
+  höhere innere Scheiben und vermeidet die bisherige H-Wirkung. PNG und WebP
+  wurden gemeinsam aktualisiert.
 - Das Deploy-Skript bricht bei fehlendem Python oder Pillow jetzt ausdrücklich ab,
   statt die Symbolprüfung zu überspringen. Die Erfolgsprüfung verlangt die neue
   Version und den neuen Git-Stand. Versionsabfragen verwenden eine Browser-Kennung.
