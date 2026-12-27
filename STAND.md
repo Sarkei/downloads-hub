@@ -1,5 +1,25 @@
 # Stand
 
+## 2026-12-27, Version 1.2.4
+
+VRTX-Listungssymbol und verbindliche Deploy-Prüfung. Das Katalog-Symbol verwendet
+die neue kompakte VRTX-Hantel aus „vrtx-tracker/public/icon-192.png“. PNG und WebP
+wurden synchronisiert. Das Deploy-Skript behandelt fehlende Werkzeuge jetzt als
+harten Abbruch, verwendet für HTTP-Abfragen standardmäßig „Mozilla/5.0“ und prüft
+nach dem Deploy Version und Git-SHA gegen den ausgerollten Stand.
+
+### Lokal geprüft
+- „npm run check“: TypeScript, Build und 23 von 23 Tests erfolgreich.
+- „symbole-bauen.py --check“ sowie gesonderter PNG- und WebP-Vergleich erfolgreich.
+- „bash -n“, Actionlint und „git diff --check“ ohne Befund.
+- Gitleaks ohne Befund für 53 Working-Tree-Dateien und die gesamte Git-Historie.
+- Fehlendes Python und fehlendes Pillow wurden in isolierten Negativtests jeweils
+  mit Exit-Code ungleich null und der vorgesehenen Meldung abgefangen.
+
+### Weiterer separater Punkt
+- Die Klassifizierung des portablen VRTX-ZIP ist nicht Bestandteil dieser Version.
+
+
 ## 2026-12-23 — 1.2.3
 
 **VRTX Tracker gelistet.** Zehnte App im Katalog. Eintrag in `server/katalog.ts` (Ton 157, Akzentgrün der VRTX-Marke), Aufnahme in den Symbol-Sync von `scripts/symbole-bauen.py` und Listungssymbol aus dem App-Projekt übernommen (public/icon-192.png, PNG und WebP).

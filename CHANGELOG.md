@@ -6,6 +6,26 @@ Alle nennenswerten Änderungen an diesem Projekt. Format nach
 
 ## [Unreleased]
 
+## [1.2.4], 27.12.2026
+
+### Geändert
+- Das VRTX-Tracker-Listungssymbol wurde aus der neuen App-Quelle übernommen.
+  Die kompakte Hantel bleibt auch in der kleinen Katalogdarstellung zusammenhängend
+  und lesbar. PNG und WebP wurden gemeinsam aktualisiert.
+- Das Deploy-Skript bricht bei fehlendem Python oder Pillow jetzt ausdrücklich ab,
+  statt die Symbolprüfung zu überspringen. Die Erfolgsprüfung verlangt die neue
+  Version und den neuen Git-Stand. Versionsabfragen verwenden eine Browser-Kennung.
+
+### Verifikation
+- TypeScript-Check, Build und 23 von 23 Tests erfolgreich.
+- Symbolabgleich, PNG-Identität und WebP-Pixelvergleich erfolgreich; die übrigen
+  Katalog-Symbole blieben unverändert.
+- Shell-Syntax, Actionlint, Gitleaks für 53 Working-Tree-Dateien und die Git-Historie
+  sowie „git diff --check“ ohne Befund.
+- Die Negativtests für fehlendes Python und fehlendes Pillow brechen wie vorgesehen
+  mit einer verständlichen Fehlermeldung ab.
+
+
 ## [1.2.3] — 23.12.2026
 
 ### Hinzugefügt
